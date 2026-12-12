@@ -28,9 +28,11 @@ namespace Boots.Pages
         List<Tipe> pt = Core.Context.Tipe.ToList();
         List<Maker> mk = Core.Context.Maker.ToList();
         List<Provider> pro = Core.Context.Provider.ToList();
+        List<Size> sizes = Core.Context.Size.ToList();
 
         string filename = "";
         public Product product { get; set; }
+        List<SizeCountItem> sizeItems = new List<SizeCountItem>();
         public RedPage(Product pr)
         {
             InitializeComponent();
@@ -39,17 +41,18 @@ namespace Boots.Pages
 
             string pic = product.Price.ToString();
             string con = product.Count.ToString();
+            string sl = product.Sale.ToString();
 
             Art.Text = product.Artikl;
             Name.Text = product.Name;
             Discr.Text = product.Discription;
             Unit.Text = product.Unit;
             Price.Text = pic;
-            Count.Text = con;
+            Sale.Text = sl;
 
             Tipe.ItemsSource = pt;
             Tipe.SelectedValuePath = "ID";
-            Tipe.SelectedValue = product.Tipe;
+            Tipe.SelectedValue = product.IDTipe;
             Tipe.DisplayMemberPath = "Name";
 
             Maker.ItemsSource = mk;
@@ -61,6 +64,19 @@ namespace Boots.Pages
             Provider.SelectedValuePath = "ID";
             Provider.SelectedValue = product.IDProvider;
             Provider.DisplayMemberPath = "Name";
+
+            foreach (var size in sizes)
+            {
+                var existingSizeProduct = Core.Context.SizeProduct
+                    .FirstOrDefault(sp => sp.IDProduct == product.ID && sp.IDSize == size.ID);
+
+                sizeItems.Add(new SizeCountItem
+                {
+                    Sz = size,
+                    Count = existingSizeProduct?.Count ?? 0
+                });
+            }
+            SizeList.ItemsSource = sizeItems;
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
@@ -122,24 +138,10 @@ namespace Boots.Pages
                 a += 1;
                 Core.Context.SaveChanges();
             }
-            if (Count.Text != con)
-            {
-                int r = Convert.ToInt32(Count.Text);
-                product.Count = r;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
             int newTypeId = (int)Tipe.SelectedValue;
             if (newTypeId != product.IDTipe)
             {
                 product.IDTipe = newTypeId;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            if (Sale.Text != cvn)
-            {
-                int xr = Convert.ToInt32(Count.Text);
-                product.Sale = xr;
                 a += 1;
                 Core.Context.SaveChanges();
             }
@@ -158,6 +160,30 @@ namespace Boots.Pages
                 Core.Context.SaveChanges();
             }
             product.ImageP = filename;
+            foreach (var item in sizeItems)
+            {
+                var existingSizeProduct = Core.Context.SizeProduct
+                    .FirstOrDefault(sp => sp.IDProduct == product.ID && sp.IDSize == item.Sz.ID);
+
+                if (existingSizeProduct != null)
+                {
+                    if (item.Count != existingSizeProduct.Count)
+                    {
+                        existingSizeProduct.Count = item.Count;
+                        a++;
+                    }
+                }
+                else if (item.Count > 0)
+                {
+                    Core.Context.SizeProduct.Add(new SizeProduct
+                    {
+                        IDProduct = product.ID,
+                        IDSize = item.Sz.ID,
+                        Count = item.Count
+                    });
+                    a++;
+                }
+            }
             if (a > 0)
             {
                 MessegeHelp.ShowInfo("Информация сохранена");
@@ -168,5 +194,11 @@ namespace Boots.Pages
                 MessegeHelp.ShowWarning("Нет изменений");
             }
         }
+        public class SizeCountItem
+        {
+            public Size Sz { get; set; }
+            public int Count { get; set; }
+        }
     }
+
 }

@@ -25,11 +25,12 @@ namespace Boots.Pages
         public AdminPage()
         {
             InitializeComponent();
+            Load();
         }
         private void Load()
         {
-            Bake.ItemsSource = null;
-            Bake.ItemsSource = products;
+            Boots.ItemsSource = null;
+            Boots.ItemsSource = products;
         }
         private void Button_Click(object sender, RoutedEventArgs e)
         {

@@ -31,6 +31,7 @@
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="40*"/>
@@ -51,8 +52,28 @@
             <TextBlock Text="Цена:" FontSize="20" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
             <TextBox x:Name="Price" FontSize="20" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400" TextWrapping="Wrap"/>
 
-            <TextBlock Text="Количество:" FontSize="20" Grid.Row="5" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
-            <TextBox x:Name="Count" FontSize="20" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400" TextWrapping="Wrap"/>
+            <TextBlock Text="Размеры и количество:"  Margin="2"  Grid.Row="5" Grid.Column="0"  FontSize="20" HorizontalAlignment="Right"/>
+            <ListView x:Name="SizeList" Height="200" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Размер" Width="100">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Size.Size1}" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Количество" Width="150">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Count, UpdateSourceTrigger=PropertyChanged}" 
+                                 Width="100" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
 
             <TextBlock Text="Фото:" FontSize="20" Grid.Row="6" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
             <Button x:Name="Image" Content="Выбрать фото" FontSize="20" Margin="2,2,0,0" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Left" Width="150" Height="27" VerticalAlignment="Top" Click="Image_Click"/>
@@ -68,10 +89,13 @@
 
             <TextBlock Text="Поставщик:" FontSize="20" Grid.Row="10" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
             <ComboBox x:Name="Provider" FontSize="20" Grid.Row="10" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
+            <TextBlock Text="Размерная линейка:" FontSize="20" Grid.Row="11" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
+            <TextBox x:Name="SizeLine" FontSize="20" Grid.Row="11" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400"/>
         </Grid>
         <StackPanel Orientation="Horizontal" Margin="2" HorizontalAlignment="Center" Grid.Row="12">
             <Button x:Name="Back" Content="Назад" Margin="2" FontSize="20" Click="Back_Click"/>
-            <Button x:Name="Save" Content="Сохранить" Margin="2" FontSize="20"/>
+            <Button x:Name="Save" Content="Сохранить" Margin="2" FontSize="20" Click="Save_Click"/>
         </StackPanel>
     </Grid>
 </Page>

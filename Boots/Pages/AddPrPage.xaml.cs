@@ -9,6 +9,7 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
@@ -25,6 +26,8 @@ namespace Boots.Pages
         List<Tipe> pt = Core.Context.Tipe.ToList();
         List<Maker> mk = Core.Context.Maker.ToList();
         List<Provider> pro = Core.Context.Provider.ToList();
+        List<Size> sizes = Core.Context.Size.ToList();
+        List<SizeCountItem> sizeItems = new List<SizeCountItem>();
 
         string filename = null;
         public AddPrPage()
@@ -44,39 +47,82 @@ namespace Boots.Pages
             Provider.SelectedIndex = 0;
             Provider.DisplayMemberPath = "Name";
             Provider.SelectedValuePath = "ID";
+
+            foreach (var size in sizes)
+            {
+                sizeItems.Add(new SizeCountItem { Size = size, Count = 0 });
+            }
+            SizeList.ItemsSource = sizeItems;
         }
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrEmpty(Art.Text) || string.IsNullOrEmpty(Name.Text) || string.IsNullOrEmpty(Discr.Text) || string.IsNullOrEmpty(Unit.Text) || string.IsNullOrEmpty(Price.Text) || string.IsNullOrEmpty(Count.Text))
+            if (string.IsNullOrEmpty(Art.Text) || string.IsNullOrEmpty(Name.Text) ||
+                string.IsNullOrEmpty(Discr.Text) || string.IsNullOrEmpty(Unit.Text) ||
+                string.IsNullOrEmpty(Price.Text) || string.IsNullOrEmpty(SizeLine.Text))
             {
                 MessegeHelp.ShowError("Заполните все поля");
+                return;
             }
-            else
+
+            int t = (int)Tipe.SelectedValue;
+            int m = (int)Maker.SelectedValue;
+            int p = (int)Provider.SelectedValue;
+
+            Product NewProduct = new Product
             {
-                int t = (int)Tipe.SelectedIndex;
-                int m = (int)Maker.SelectedIndex;
-                int p = (int)Provider.SelectedIndex;
+                Artikl = Art.Text,
+                Name = Name.Text,
+                Unit = Unit.Text,
+                Price = float.Parse(Price.Text),
+                Discription = Discr.Text,
+                Sale = int.Parse(Sale.Text),
+                SizeLine = SizeLine.Text,  // ← ДОБАВЛЕНО
+                IDTipe = t,
+                IDMaker = m,
+                IDProvider = p,
+            };
 
-                Product NewProduct = new Product
-                {
-                    Artikl = Art.Text,
-                    Name = Name.Text,
-                    Unit = Unit.Text,
-                    Price = float.Parse(Price.Text),
-                    Count = int.Parse(Count.Text),
-                    Discription = Discr.Text,
-                    Sale = int.Parse(Sale.Text),
-                    IDTipe = t,
-                    IDMaker = m,
-                    IDProvider = p,
-                    ImageP = filename
-                };
-                Core.Context.Product.Add(NewProduct);
+            // 1. Сначала добавляем продукт
+            Core.Context.Product.Add(NewProduct);
+
+            try
+            {
+                // 2. Сохраняем, чтобы получить ID
                 Core.Context.SaveChanges();
-
-                MessegeHelp.ShowInfo("Продукт добавлен");
-                NavigationService.Navigate(new AdminPage());
             }
+            catch (System.Data.Entity.Validation.DbEntityValidationException ex)
+            {
+                string errors = "";
+                foreach (var eve in ex.EntityValidationErrors)
+                {
+                    errors += $"Сущность: {eve.Entry.Entity.GetType().Name}\n";
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        errors += $"  Поле: {ve.PropertyName} — {ve.ErrorMessage}\n";
+                    }
+                }
+                MessageBox.Show("Ошибка валидации:\n" + errors);
+                return;
+            }
+
+            // 3. Теперь NewProduct.ID имеет реальное значение
+            foreach (var item in sizeItems)
+            {
+                if (item.Count > 0)
+                {
+                    Core.Context.SizeProduct.Add(new SizeProduct
+                    {
+                        IDProduct = NewProduct.ID,
+                        IDSize = item.Size.ID,
+                        Count = item.Count
+                    });
+                }
+            }
+
+            Core.Context.SaveChanges();
+
+            MessegeHelp.ShowInfo("Продукт добавлен");
+            NavigationService.Navigate(new AdminPage());
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
@@ -97,5 +143,10 @@ namespace Boots.Pages
 
             }
         }
+    }
+    public class SizeCountItem
+    {
+        public Size Size { get; set; }
+        public int Count { get; set; }
     }
 }

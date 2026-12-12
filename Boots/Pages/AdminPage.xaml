@@ -16,10 +16,9 @@
         </Grid.RowDefinitions>
         <TextBlock FontSize="25" Text="Список товаров" FontWeight="Bold" Margin="5" HorizontalAlignment="Center" Grid.Row="0"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="2" Grid.Row="1">
-            <Button Content="На главную" Height="30" Click="Button_Click" Margin="5"/>
             <Button Content="Добавить товар" Height="30" Margin="5" Click="Button_Click_1"/>
         </StackPanel>
-        <ListBox x:Name="Bake" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" Grid.Row="2">
+        <ListBox x:Name="Boots" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" Grid.Row="2">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid Background="Transparent">
@@ -31,7 +30,7 @@
                         </Grid.ColumnDefinitions>
                         <Image Margin="5" Grid.Column="0">
                             <Image.Source>
-                                <Binding Path="Imagse">
+                                <Binding Path="Images">
                                     <Binding.TargetNullValue>
                                         <BitmapImage UriSource="../Imades/picture.png"/>
                                     </Binding.TargetNullValue>
@@ -40,7 +39,7 @@
                         </Image>
                         <StackPanel Orientation="Vertical" Margin="5" Grid.Column="1">
                             <StackPanel Orientation="Horizontal" Margin="2">
-                                <TextBlock TextWrapping="Wrap" Text="{Binding ProductTipe.Name}" FontWeight="Bold"/>
+                                <TextBlock TextWrapping="Wrap" Text="{Binding Tipe.Name}" FontWeight="Bold"/>
                                 <TextBlock Text="|" Margin="1"/>
                                 <TextBlock TextWrapping="Wrap" Text="{Binding Name}" FontWeight="Bold"/>
                             </StackPanel>
