@@ -38,19 +38,11 @@ namespace Boots.Pages
                     },
                     new Sortir
                     {
-                        Name = "По возрастанию",
+                        Name = "По возрастанию количества",
                     },
                     new Sortir
                     {
-                        Name = "По убыванию",
-                    },
-                    new Sortir
-                    {
-                        Name = "По цене",
-                    },
-                    new Sortir
-                    {
-                        Name = "По скидке",
+                        Name = "По убыванию количества",
                     },
                 };
             Sort.ItemsSource = sorrrt;
@@ -107,16 +99,6 @@ namespace Boots.Pages
             {
                 Boots.ItemsSource = null;
                 Boots.ItemsSource = Core.Context.Product.OrderByDescending(q => q.Count).ToList();
-            }
-            if (Sort.SelectedIndex == 3)
-            {
-                Boots.ItemsSource = null;
-                Boots.ItemsSource = Core.Context.Product.OrderBy(q => q.Price).ToList();
-            }
-            if (Sort.SelectedIndex == 4)
-            {
-                Boots.ItemsSource = null;
-                Boots.ItemsSource = Core.Context.Product.OrderBy(q => q.Sale).ToList();
             }
         }
 

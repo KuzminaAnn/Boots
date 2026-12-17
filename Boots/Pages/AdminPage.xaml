@@ -18,43 +18,67 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="2" Grid.Row="1">
             <Button Content="Добавить товар" Height="30" Margin="5" Click="Button_Click_1"/>
         </StackPanel>
-        <ListBox x:Name="Boots" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" Grid.Row="2">
+        <ListBox x:Name="Boots" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" Grid.Row="2" SelectionChanged="Prd_SelectionChanged">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid Background="Transparent">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="20*"/>
-                            <ColumnDefinition Width="50*"/>
-                            <ColumnDefinition Width="15*"/>
-                            <ColumnDefinition Width="15*"/>
+                            <ColumnDefinition Width="60*"/>
+                            <ColumnDefinition Width="10*"/>
+                            <ColumnDefinition Width="10*"/>
                         </Grid.ColumnDefinitions>
-                        <Image Margin="5" Grid.Column="0">
-                            <Image.Source>
-                                <Binding Path="Images">
-                                    <Binding.TargetNullValue>
-                                        <BitmapImage UriSource="../Imades/picture.png"/>
-                                    </Binding.TargetNullValue>
-                                </Binding>
-                            </Image.Source>
-                        </Image>
-                        <StackPanel Orientation="Vertical" Margin="5" Grid.Column="1">
-                            <StackPanel Orientation="Horizontal" Margin="2">
-                                <TextBlock TextWrapping="Wrap" Text="{Binding Tipe.Name}" FontWeight="Bold"/>
-                                <TextBlock Text="|" Margin="1"/>
-                                <TextBlock TextWrapping="Wrap" Text="{Binding Name}" FontWeight="Bold"/>
+                        <Border Margin="5" Grid.Column="0" BorderBrush="Black" BorderThickness="1">
+                            <Image Margin="5" Width="100" Height="100">
+                                <Image.Source>
+                                    <Binding Path="Images">
+                                        <Binding.TargetNullValue>
+                                            <BitmapImage UriSource="../Imades/picture.png"/>
+                                        </Binding.TargetNullValue>
+                                    </Binding>
+                                </Image.Source>
+                            </Image>
+                        </Border>
+                        <Border Margin="5" Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                            <StackPanel Orientation="Vertical" Margin="5" >
+                                <StackPanel Orientation="Horizontal" Margin="2">
+                                    <TextBlock TextWrapping="Wrap" Text="Категория товара: " FontWeight="Bold"/>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding Tipe.Name}" FontWeight="Bold"/>
+                                    <TextBlock Text="|" Margin="1"/>
+                                    <TextBlock TextWrapping="Wrap" Text="Наименование товара: " FontWeight="Bold"/>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding Name}" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="2">
+                                    <TextBlock TextWrapping="Wrap" Text="Описание товара: "/>
+                                    <TextBlock TextWrapping="WrapWithOverflow" Text="{Binding Discription}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="2">
+                                    <TextBlock TextWrapping="Wrap" Text="Производитель товара: "/>
+                                    <TextBlock Text="{Binding Maker.Name}" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock TextWrapping="Wrap" Text="Цена товара: "/>
+                                    <TextBlock Text="{Binding Price}" x:Name="prac" Style="{StaticResource prac}" Margin="2"/>
+                                    <TextBlock Text="{Binding NewPrice}" x:Name="newPra" Margin="2"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="2">
+                                    <TextBlock TextWrapping="Wrap" Text="Единица измерения: "/>
+                                    <TextBlock Text="{Binding Unit}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="2">
+                                    <TextBlock TextWrapping="Wrap" Text="Количество на складе: "/>
+                                    <TextBlock Text="{Binding Count}" />
+                                </StackPanel>
                             </StackPanel>
-                            <TextBlock TextWrapping="WrapWithOverflow" Text="{Binding Description}" />
-                            <TextBlock Text="{Binding Maker.Name}" />
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Price}" x:Name="prac" Style="{StaticResource prac}" Margin="2"/>
-                                <TextBlock Text="{Binding NewPrice}" x:Name="newPra" Margin="2"/>
+                        </Border>
+                        <Border Margin="5" Grid.Column="2" BorderBrush="Black" BorderThickness="1">
+                            <StackPanel Orientation="Vertical" Margin="5" VerticalAlignment="Center">
+                                <TextBlock Text="Действующая скидка" FontSize="15" Margin="2" VerticalAlignment="Center" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                                <TextBlock Text="{Binding Sale, StringFormat={}{0}%}" FontSize="20" Margin="2" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                             </StackPanel>
-                            <TextBlock Text="{Binding Unit}" />
-                            <TextBlock Text="{Binding Count}" />
-                        </StackPanel>
-                        <TextBlock Text="{Binding Sale, StringFormat={}{0}%}" FontSize="20" Margin="2" VerticalAlignment="Center" HorizontalAlignment="Right" Grid.Column="2"/>
+                        </Border>
                         <StackPanel Grid.Column="3" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <Button x:Name="Red" Content="Редактировать" HorizontalAlignment="Center" Margin="5" VerticalAlignment="Center" Grid.Column="3" Click="Red_Click" FontSize="20"/>
                             <Button x:Name="Del" Content="Удалить" HorizontalAlignment="Center" Margin="5" VerticalAlignment="Center" Grid.Column="3" FontSize="20" Click="Del_Click"/>
                         </StackPanel>
                     </Grid>

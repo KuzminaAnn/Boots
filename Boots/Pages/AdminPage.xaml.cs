@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -37,17 +38,10 @@ namespace Boots.Pages
             NavigationService.Navigate(new ShopPage());
         }
 
-        private void Red_Click(object sender, RoutedEventArgs e)
+        private void Prd_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            ///<summary>
-            ///Запись информации о продукте по кнопке и отправка на другую страницу
-            /// </summary>
-            /// <param name="btn">
-            /// Информация о таваре
-            /// </param>
-            Button btn = sender as Button;
-            Product selectProd = btn.DataContext as Product;
-            NavigationService.Navigate(new RedPage(selectProd));
+            var selectedItem = Boots.SelectedItem as Product;
+            NavigationService.Navigate(new RedPage(selectedItem));
         }
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
