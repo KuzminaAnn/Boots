@@ -3,6 +3,7 @@
     <Style TargetType="Grid">
         <Setter Property="Background" Value="White"/>
     </Style>
+    
     <Style TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Times New Roman"/>
     </Style>

@@ -6,12 +6,12 @@
         xmlns:local="clr-namespace:Boots"
         mc:Ignorable="d"
         Title="ООО «Обувь»" Height="450" Width="800">
-    <Grid>
+    <Grid >
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Grid x:Name="Head" Grid.Row="0">
+        <Grid x:Name="Head" Grid.Row="0" Background="#7FFF00">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="*"/>
