@@ -6,9 +6,53 @@
       xmlns:local="clr-namespace:Boots.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="RedOrderPage">
+     Title="Редактирование заказа">
 
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock FontSize="25" Text="Редактирование заказа" FontWeight="Bold" Margin="5" HorizontalAlignment="Center" Grid.Row="0"/>
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40*"/>
+                <ColumnDefinition Width="60*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Артикул:" FontSize="20" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
+            <TextBox x:Name="Art" FontSize="20" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400" TextWrapping="Wrap"/>
+
+            <TextBlock Text="Пункт выдачи:" FontSize="20" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
+            <ComboBox x:Name="Point" FontSize="20" Height="30" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
+            <TextBlock Text="Пользователь:" FontSize="20" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
+            <ComboBox x:Name="User" FontSize="20" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
+            <TextBlock Text="Статус:" FontSize="20" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>
+            <TextBox x:Name="Stats" FontSize="20" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
+            <TextBlock Text="Дата заказа:" Grid.Row="5" Grid.Column="0" FontSize="20" HorizontalAlignment="Right" Margin="2"/>
+            <DatePicker x:Name="DatePicker" Height="30" SelectedDateFormat="Short" Grid.Row="5" Grid.Column="1" FontSize="20" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
+            <TextBlock Text="Дата доаставки:" Grid.Row="6" Grid.Column="0" FontSize="20" HorizontalAlignment="Right" Margin="2"/>
+            <DatePicker x:Name="DateEnd" Height="30" SelectedDateFormat="Short" Grid.Row="6" Grid.Column="1" FontSize="20" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
+        </Grid>
+        <StackPanel Orientation="Horizontal" Margin="2" HorizontalAlignment="Center" Grid.Row="3">
+            <Button x:Name="Back" Content="Назад" Margin="2" FontSize="20" Click="Back_Click"/>
+            <Button x:Name="Save" Content="Сохранить" Margin="2" FontSize="20" Click="Save_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

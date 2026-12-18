@@ -26,25 +26,21 @@ namespace Boots.Pages
         {
             InitializeComponent();
 
-            // Заполнение ComboBox продуктов
             Product.ItemsSource = products;
             Product.SelectedValuePath = "ID";
             Product.DisplayMemberPath = "Name";
             Product.SelectedIndex = -1;
 
-            // Заполнение ComboBox пунктов выдачи
             Point.ItemsSource = points;
             Point.SelectedValuePath = "ID";
             Point.DisplayMemberPath = "Adress";
             Point.SelectedIndex = 0;
 
-            // Заполнение ComboBox пользователей
             User.ItemsSource = users;
             User.SelectedValuePath = "ID";
             User.DisplayMemberPath = "Name";
             User.SelectedIndex = 0;
 
-            // Заполнение ComboBox статусов
             List<Status> statuses = new List<Status>
             {
                 new Status { Stat = "Новый" },
@@ -55,7 +51,6 @@ namespace Boots.Pages
             Stats.DisplayMemberPath = "Stat";
         }
 
-        // Автоматическое заполнение артикула при выборе продукта
         private void Product_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (Product.SelectedItem is Product selectedProduct)
@@ -66,7 +61,6 @@ namespace Boots.Pages
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            // Проверка заполнения полей
             if (Product.SelectedItem == null ||
                 string.IsNullOrEmpty(Count.Text) ||
                 Stats.SelectedIndex == -1 ||
@@ -77,21 +71,18 @@ namespace Boots.Pages
                 return;
             }
 
-            // Проверка количества
             if (!int.TryParse(Count.Text, out int count) || count <= 0)
             {
                 MessegeHelp.ShowError("Некорректное количество");
                 return;
             }
 
-            // Определение статуса
             string status = Stats.SelectedIndex == 0 ? "Новый" : "Завершен";
 
             int pointId = (int)Point.SelectedValue;
             int userId = (int)User.SelectedValue;
             Product selectedProduct = Product.SelectedItem as Product;
 
-            // Создание заказа
             Order newOrder = new Order
             {
                 Artikle = selectedProduct.Artikl,
@@ -99,14 +90,13 @@ namespace Boots.Pages
                 EndDate = (DateTime)DateEnd.SelectedDate,
                 IDPoint = pointId,
                 IDUser = userId,
-                Code = 0, // Можно генерировать автоматически
+                Code = 0,
                 Status = status
             };
 
             Core.Context.Order.Add(newOrder);
             Core.Context.SaveChanges();
 
-            // Создание связи заказа с продуктом
             OrderpRroduct orderProduct = new OrderpRroduct
             {
                 IDOrder = newOrder.ID,

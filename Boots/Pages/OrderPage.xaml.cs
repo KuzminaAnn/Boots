@@ -56,7 +56,6 @@ namespace Boots.Pages
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
-            // Проверка прав доступа
             if (Afftoris.AffUser.IDRole != 1)
             {
                 MessegeHelp.ShowError("Нет нужного уровня доступа");
@@ -66,7 +65,6 @@ namespace Boots.Pages
             Button btn = sender as Button;
             Order DelOrder = btn.DataContext as Order;
 
-            // Подтверждение удаления
             var result = MessageBox.Show(
                 $"Вы уверены, что хотите удалить заказ №{DelOrder.ID}?",
                 "Подтверждение",
@@ -76,17 +74,14 @@ namespace Boots.Pages
             if (result != MessageBoxResult.Yes)
                 return;
 
-            // Удаляем связанные позиции заказа (OrderProduct)
             var orderProducts = Core.Context.OrderpRroduct
                 .Where(op => op.IDOrder == DelOrder.ID)
                 .ToList();
             Core.Context.OrderpRroduct.RemoveRange(orderProducts);
 
-            // Удаляем сам заказ
             Core.Context.Order.Remove(DelOrder);
             Core.Context.SaveChanges();
 
-            // Обновляем список
             orders = Core.Context.Order.ToList();
             Load();
 
