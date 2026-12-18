@@ -76,19 +76,22 @@ namespace Boots.Pages
                 Price = float.Parse(Price.Text),
                 Discription = Discr.Text,
                 Sale = int.Parse(Sale.Text),
-                SizeLine = SizeLine.Text,  // ← ДОБАВЛЕНО
+                SizeLine = SizeLine.Text,
                 IDTipe = t,
                 IDMaker = m,
                 IDProvider = p,
             };
 
-            // 1. Сначала добавляем продукт
             Core.Context.Product.Add(NewProduct);
 
             try
             {
-                // 2. Сохраняем, чтобы получить ID
                 Core.Context.SaveChanges();
+                if (!string.IsNullOrWhiteSpace(filename))
+                {
+                    NewProduct.ImageP = filename;
+                    Core.Context.SaveChanges();
+                }
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException ex)
             {
@@ -105,7 +108,14 @@ namespace Boots.Pages
                 return;
             }
 
-            // 3. Теперь NewProduct.ID имеет реальное значение
+            // ✅ Обработка картинки (необязательно)
+            if (!string.IsNullOrWhiteSpace(filename))
+            {
+                NewProduct.ImageP = filename;
+                Core.Context.SaveChanges();
+            }
+
+            // Сохраняем размеры
             foreach (var item in sizeItems)
             {
                 if (item.Count > 0)
@@ -118,7 +128,6 @@ namespace Boots.Pages
                     });
                 }
             }
-
             Core.Context.SaveChanges();
 
             MessegeHelp.ShowInfo("Продукт добавлен");
@@ -127,7 +136,7 @@ namespace Boots.Pages
 
         private void Back_Click(object sender, RoutedEventArgs e)
         {
-            MessegeHelp.ShowInfo("Продукт не добавлен");
+            MessegeHelp.ShowWarning("Продукт не добавлен");
             NavigationService.Navigate(new AdminPage());
         }
 

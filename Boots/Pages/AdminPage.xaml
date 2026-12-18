@@ -31,7 +31,10 @@
                         <Border Margin="5" Grid.Column="0" BorderBrush="Black" BorderThickness="1">
                             <Image Margin="5" Width="100" Height="100">
                                 <Image.Source>
-                                    <Binding Path="Images">
+                                    <Binding Path="ImageP">
+                                        <Binding.FallbackValue>
+                                            <BitmapImage UriSource="../Imades/picture.png"/>
+                                        </Binding.FallbackValue>
                                         <Binding.TargetNullValue>
                                             <BitmapImage UriSource="../Imades/picture.png"/>
                                         </Binding.TargetNullValue>

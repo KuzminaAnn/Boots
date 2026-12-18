@@ -31,15 +31,19 @@
                                 <ColumnDefinition Width="10*"/>
                             </Grid.ColumnDefinitions>
                             <Border Margin="5" Grid.Column="0" BorderBrush="Black" BorderThickness="1">
-                                <Image Margin="5" Width="100" Height="100">
+                                <Image Source="{Binding ImageP}" Margin="5" Width="100" Height="100"/>
+                                <!--<Image Margin="5" Width="100" Height="100">
                                     <Image.Source>
-                                        <Binding Path="Images">
+                                        <Binding Path="ImageP">
+                                            <Binding.FallbackValue>
+                                                <BitmapImage UriSource="../Imades/picture.png"/>
+                                            </Binding.FallbackValue>
                                             <Binding.TargetNullValue>
                                                 <BitmapImage UriSource="../Imades/picture.png"/>
                                             </Binding.TargetNullValue>
                                         </Binding>
                                     </Image.Source>
-                                </Image>
+                                </Image>-->
                             </Border>
                             <Border Margin="5" Grid.Column="1" BorderBrush="Black" BorderThickness="1">
                                 <StackPanel Orientation="Vertical" Margin="5" >

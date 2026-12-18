@@ -66,7 +66,7 @@ namespace Boots.Pages
 
         private void Back_Click(object sender, RoutedEventArgs e)
         {
-            MessegeHelp.ShowInfo("Изменения не сохранены");
+            MessegeHelp.ShowWarning("Изменения не сохранены");
             NavigationService.GoBack();
         }
 
