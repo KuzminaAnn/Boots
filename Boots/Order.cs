@@ -21,6 +21,7 @@ namespace Boots
         }
     
         public int ID { get; set; }
+        public string Artikle { get; set; }
         public System.DateTime StartDate { get; set; }
         public System.DateTime EndDate { get; set; }
         public int IDPoint { get; set; }

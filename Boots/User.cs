@@ -26,8 +26,8 @@ namespace Boots
         public string Password { get; set; }
         public int IDRole { get; set; }
     
+        public virtual Role Role { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Order> Order { get; set; }
-        public virtual Role Role { get; set; }
     }
 }

@@ -26,7 +26,6 @@ namespace Boots
         }
     
         public virtual DbSet<Maker> Maker { get; set; }
-        public virtual DbSet<Order> Order { get; set; }
         public virtual DbSet<OrderpRroduct> OrderpRroduct { get; set; }
         public virtual DbSet<Point> Point { get; set; }
         public virtual DbSet<Provider> Provider { get; set; }
@@ -37,5 +36,6 @@ namespace Boots
         public virtual DbSet<Tipe> Tipe { get; set; }
         public virtual DbSet<User> User { get; set; }
         public virtual DbSet<Product> Product { get; set; }
+        public virtual DbSet<Order> Order { get; set; }
     }
 }

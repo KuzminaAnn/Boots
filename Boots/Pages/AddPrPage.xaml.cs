@@ -108,14 +108,12 @@ namespace Boots.Pages
                 return;
             }
 
-            // ✅ Обработка картинки (необязательно)
             if (!string.IsNullOrWhiteSpace(filename))
             {
                 NewProduct.ImageP = filename;
                 Core.Context.SaveChanges();
             }
 
-            // Сохраняем размеры
             foreach (var item in sizeItems)
             {
                 if (item.Count > 0)

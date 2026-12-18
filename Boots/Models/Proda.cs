@@ -40,24 +40,20 @@ namespace Boots
         {
             get
             {
-                // папка с картинками рядом с exe: bin\Debug\Imades
                 string folder = Path.Combine(Environment.CurrentDirectory, "Imades");
                 string placeholder = Path.Combine(folder, "picture.png");
 
                 if (string.IsNullOrWhiteSpace(Images))
                     return placeholder;
 
-                // достаем чистое имя файла из любого мусора вида "\\image\\file.jpg"
                 string fileName = Path.GetFileName(Images.Replace('\\', '/'));
                 if (string.IsNullOrEmpty(fileName))
                     return placeholder;
 
-                // ищем в Imades
                 string fullPath = Path.Combine(folder, fileName);
                 if (File.Exists(fullPath))
                     return fullPath;
 
-                // запасной вариант: вдруг файл лежит прямо в Debug
                 string altPath = Path.Combine(Environment.CurrentDirectory, fileName);
                 if (File.Exists(altPath))
                     return altPath;
@@ -79,7 +75,6 @@ namespace Boots
 
                     string dest = Path.Combine(folder, fileName);
 
-                    // не копируем файл сам в себя
                     if (!string.Equals(Path.GetFullPath(value),
                                        Path.GetFullPath(dest),
                                        StringComparison.OrdinalIgnoreCase))
@@ -87,7 +82,6 @@ namespace Boots
                         File.Copy(value, dest, true);
                     }
 
-                    // в БД пишем ТОЛЬКО имя файла
                     Images = fileName;
                 }
                 catch (Exception ex)
