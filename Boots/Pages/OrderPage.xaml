@@ -14,7 +14,7 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <TextBlock FontSize="25" Text="Список Заказов" FontWeight="Bold" Margin="5" HorizontalAlignment="Center" Grid.Row="0"/>
+        <TextBlock FontSize="25" Text="Список заказов" FontWeight="Bold" Margin="5" HorizontalAlignment="Center" Grid.Row="0"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="2" Grid.Row="1">
             <Button Content="Добавить заказ" Height="30" Margin="5" Click="Button_Click_1"/>
         </StackPanel>
