@@ -97,6 +97,9 @@ namespace Boots.Pages
             Core.Context.Order.Add(newOrder);
             Core.Context.SaveChanges();
 
+            ///<summary>
+            /// Создание связующей записи в таблице OrderpRroduct для сохранения количества конкретного товара в заказе
+            ///</summary>
             OrderpRroduct orderProduct = new OrderpRroduct
             {
                 IDOrder = newOrder.ID,

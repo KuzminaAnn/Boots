@@ -93,6 +93,9 @@ namespace Boots.Pages
                     Core.Context.SaveChanges();
                 }
             }
+            ///<summary>
+            /// Обработка исключений валидации Entity Framework для вывода детальной информации о некорректных полях
+            ///</summary>
             catch (System.Data.Entity.Validation.DbEntityValidationException ex)
             {
                 string errors = "";

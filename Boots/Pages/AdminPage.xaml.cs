@@ -49,6 +49,9 @@ namespace Boots.Pages
 
         private void Del_Click(object sender, RoutedEventArgs e)
         {
+            ///<summary>
+            /// Извлечение объекта Product из DataContext кнопки, которая вызвала событие удаления
+            ///</summary>
             Button btn = sender as Button;
             Product DelProd = btn?.DataContext as Product;
             if (DelProd == null) return;

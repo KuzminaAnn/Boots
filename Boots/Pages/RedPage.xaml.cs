@@ -84,6 +84,9 @@ namespace Boots.Pages
             e.Handled = !int.TryParse(e.Text, out _);
         }
 
+        ///<summary>
+        /// Сохранение изменений товара и связанных записей о размерах с использованием счетчика 'a' для фиксации факта правок
+        ///</summary>
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             int a = 0;
