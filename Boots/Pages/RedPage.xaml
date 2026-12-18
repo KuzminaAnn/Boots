@@ -53,27 +53,18 @@
             <TextBox x:Name="Price" FontSize="20" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400" TextWrapping="Wrap"/>
 
             <TextBlock Text="Размеры и количество:"  Margin="2"  Grid.Row="5" Grid.Column="0"  FontSize="20" HorizontalAlignment="Right"/>
-            <ListView x:Name="SizeList" Height="200" Margin="2"  Grid.Row="5" Grid.Column="1" Width="400" HorizontalAlignment="Left">
-                <ListView.View>
-                    <GridView>
-                        <GridViewColumn Header="Размер" Width="100">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding Sz.Size1}" VerticalAlignment="Center"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn Header="Количество" Width="300">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBox Text="{Binding Count, UpdateSourceTrigger=PropertyChanged}" 
-                      Width="100" VerticalAlignment="Center"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                    </GridView>
-                </ListView.View>
-            </ListView>
+            <ItemsControl x:Name="SizeList" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <TextBlock Text="{Binding SizeName}" Width="80" VerticalAlignment="Center"/>
+                            <TextBox Text="{Binding Count, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Width="60"
+                         PreviewTextInput="NumberValidationTextBox"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
 
             <TextBlock Text="Фото:" FontSize="20" Grid.Row="6" Grid.Column="0" HorizontalAlignment="Right" Margin="2"/>

@@ -17,6 +17,15 @@ namespace Boots
         {
             get { return Price * (100 - Sale) / 100; }
         }
+        public int TotalCount
+        {
+            get
+            {
+                if (SizeProduct == null || !SizeProduct.Any())
+                    return 0;
+                return SizeProduct.Sum(sp => sp.Count);
+            }
+        }
         public bool clan
         {
             get

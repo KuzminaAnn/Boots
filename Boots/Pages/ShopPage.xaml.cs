@@ -90,15 +90,16 @@ namespace Boots.Pages
                 Boots.ItemsSource = null;
                 Boots.ItemsSource = products;
             }
-            if (Sort.SelectedIndex == 1)
+            else if (Sort.SelectedIndex == 1)
             {
                 Boots.ItemsSource = null;
-                Boots.ItemsSource = Core.Context.Product.OrderBy(q => q.Count).ToList();
+                // ✅ Сортировка по TotalCount (из SizeProduct), НЕ по product.Count
+                Boots.ItemsSource = products.OrderBy(p => p.TotalCount).ToList();
             }
             else if (Sort.SelectedIndex == 2)
             {
                 Boots.ItemsSource = null;
-                Boots.ItemsSource = Core.Context.Product.OrderByDescending(q => q.Count).ToList();
+                Boots.ItemsSource = products.OrderByDescending(p => p.TotalCount).ToList();
             }
         }
 

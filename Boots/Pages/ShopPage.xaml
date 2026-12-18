@@ -70,7 +70,7 @@
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="2">
                                         <TextBlock TextWrapping="Wrap" Text="Количество на складе: "/>
-                                        <TextBlock Text="{Binding Count}" />
+                                        <TextBlock Text="{Binding TotalCount}" />
                                     </StackPanel>
                                 </StackPanel>
                             </Border>

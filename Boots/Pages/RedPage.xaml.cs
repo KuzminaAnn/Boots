@@ -1,30 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Boots.Models;
 using Microsoft.Win32;
 
 namespace Boots.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для RedPage.xaml
-    /// </summary>
     public partial class RedPage : Page
     {
-        /// <summary>
-        /// Создания листов для обращения к информации в бд
-        /// </summary>
         List<Tipe> pt = Core.Context.Tipe.ToList();
         List<Maker> mk = Core.Context.Maker.ToList();
         List<Provider> pro = Core.Context.Provider.ToList();
@@ -32,23 +19,20 @@ namespace Boots.Pages
 
         string filename = "";
         public Product product { get; set; }
-        List<SizeCountItem> sizeItems = new List<SizeCountItem>();
+        List<SizeCountRow> sizeItems = new List<SizeCountRow>();
+
         public RedPage(Product pr)
         {
             InitializeComponent();
             product = pr;
             this.DataContext = this;
 
-            string pic = product.Price.ToString();
-            string con = product.Count.ToString();
-            string sl = product.Sale.ToString();
-
             Art.Text = product.Artikl;
             Name.Text = product.Name;
             Discr.Text = product.Discription;
             Unit.Text = product.Unit;
-            Price.Text = pic;
-            Sale.Text = sl;
+            Price.Text = product.Price.ToString();
+            Sale.Text = product.Sale.ToString();
 
             Tipe.ItemsSource = pt;
             Tipe.SelectedValuePath = "ID";
@@ -67,15 +51,16 @@ namespace Boots.Pages
 
             foreach (var size in sizes)
             {
-                var existingSizeProduct = Core.Context.SizeProduct
+                var existing = Core.Context.SizeProduct
                     .FirstOrDefault(sp => sp.IDProduct == product.ID && sp.IDSize == size.ID);
 
-                sizeItems.Add(new SizeCountItem
+                sizeItems.Add(new SizeCountRow
                 {
                     Sz = size,
-                    Count = existingSizeProduct?.Count ?? 0
+                    Count = existing?.Count ?? 0
                 });
             }
+
             SizeList.ItemsSource = sizeItems;
         }
 
@@ -89,89 +74,54 @@ namespace Boots.Pages
         {
             var result = new OpenFileDialog();
             if (result.ShowDialog() == true)
-            {
                 filename = result.FileName;
-
-            }
         }
 
-        private void Tipe_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
+        private void Tipe_SelectionChanged(object sender, SelectionChangedEventArgs e) { }
 
+        private void NumberValidationTextBox(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !int.TryParse(e.Text, out _);
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            string pic = product.Price.ToString();
-            string con = product.Count.ToString();
-            string cvn = product.Sale.ToString();
             int a = 0;
 
-            if (Art.Text != product.Artikl)
-            {
-                product.Artikl = Art.Text;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            if (Name.Text != product.Name)
-            {
-                product.Name = Name.Text;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            if (Discr.Text != product.Discription)
-            {
-                product.Discription = Discr.Text;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            if (Unit.Text != product.Unit)
-            {
-                product.Unit = Unit.Text;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            if (Price.Text != pic)
-            {
-                float v = float.Parse(Price.Text);
-                product.Price = v;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            int newTypeId = (int)Tipe.SelectedValue;
-            if (newTypeId != product.IDTipe)
-            {
-                product.IDTipe = newTypeId;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            int NewMaker = (int)Maker.SelectedValue;
-            if (NewMaker != product.IDMaker)
-            {
-                product.IDMaker = NewMaker;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            int NewProvider = (int)Provider.SelectedValue;
-            if (NewProvider != product.IDProvider)
-            {
-                product.IDProvider = NewProvider;
-                a += 1;
-                Core.Context.SaveChanges();
-            }
-            product.ImageP = filename;
+            if (Art.Text != product.Artikl) { product.Artikl = Art.Text; a++; }
+            if (Name.Text != product.Name) { product.Name = Name.Text; a++; }
+            if (Discr.Text != product.Discription) { product.Discription = Discr.Text; a++; }
+            if (Unit.Text != product.Unit) { product.Unit = Unit.Text; a++; }
+
+            if (float.TryParse(Price.Text, out float np) && np != product.Price)
+            { product.Price = np; a++; }
+
+            if (float.TryParse(Sale.Text, out float ns) && ns != product.Sale)
+            { product.Sale = ns; a++; }
+
+            int nt = (int)Tipe.SelectedValue;
+            if (nt != product.IDTipe) { product.IDTipe = nt; a++; }
+
+            int nm = (int)Maker.SelectedValue;
+            if (nm != product.IDMaker) { product.IDMaker = nm; a++; }
+
+            int npr = (int)Provider.SelectedValue;
+            if (npr != product.IDProvider) { product.IDProvider = npr; a++; }
+
+            if (!string.IsNullOrWhiteSpace(filename)) { product.ImageP = filename; a++; }
+
             foreach (var item in sizeItems)
             {
-                var existingSizeProduct = Core.Context.SizeProduct
+                var existing = Core.Context.SizeProduct
                     .FirstOrDefault(sp => sp.IDProduct == product.ID && sp.IDSize == item.Sz.ID);
 
-                if (existingSizeProduct != null)
+                if (existing != null)
                 {
-                    if (item.Count != existingSizeProduct.Count)
-                    {
-                        existingSizeProduct.Count = item.Count;
-                        a++;
-                    }
+                    if (item.Count != existing.Count)
+                    { existing.Count = item.Count; a++; }
+
+                    if (item.Count == 0)
+                    { Core.Context.SizeProduct.Remove(existing); a++; }
                 }
                 else if (item.Count > 0)
                 {
@@ -184,21 +134,41 @@ namespace Boots.Pages
                     a++;
                 }
             }
+
             if (a > 0)
             {
+                Core.Context.SaveChanges();
                 MessegeHelp.ShowInfo("Информация сохранена");
                 NavigationService.Navigate(new AdminPage());
             }
-            else if (a == 0)
+            else
             {
                 MessegeHelp.ShowWarning("Нет изменений");
             }
         }
-        public class SizeCountItem
-        {
-            public Size Sz { get; set; }
-            public int Count { get; set; }
-        }
     }
 
+    public class SizeCountRow : INotifyPropertyChanged
+    {
+        private Size _sz;
+        private int _count;
+
+        public Size Sz
+        {
+            get => _sz;
+            set { _sz = value; OnPropertyChanged(nameof(Sz)); OnPropertyChanged(nameof(SizeName)); }
+        }
+
+        public int Count
+        {
+            get => _count;
+            set { _count = value; OnPropertyChanged(nameof(Count)); }
+        }
+
+        public string SizeName => _sz != null ? _sz.Size1.ToString() : "";
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string name) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    }
 }
