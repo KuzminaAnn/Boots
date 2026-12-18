@@ -19,7 +19,7 @@ namespace Boots
         public int IDProduct { get; set; }
         public int Count { get; set; }
     
-        public virtual Product Product { get; set; }
         public virtual Order Order { get; set; }
+        public virtual Product Product { get; set; }
     }
 }

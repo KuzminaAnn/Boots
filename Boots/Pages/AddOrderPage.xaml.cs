@@ -16,78 +16,109 @@ using Boots.Models;
 
 namespace Boots.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для AddOrderPage.xaml
-    /// </summary>
     public partial class AddOrderPage : Page
     {
         List<User> users = Core.Context.User.ToList();
-        List<Point> point = Core.Context.Point.ToList();
-        List<Order> ord = Core.Context.Order.ToList();
+        List<Point> points = Core.Context.Point.ToList();
+        List<Product> products = Core.Context.Product.ToList();
 
         public AddOrderPage()
         {
             InitializeComponent();
 
-            Point.ItemsSource = point;
+            // Заполнение ComboBox продуктов
+            Product.ItemsSource = products;
+            Product.SelectedValuePath = "ID";
+            Product.DisplayMemberPath = "Name";
+            Product.SelectedIndex = -1;
+
+            // Заполнение ComboBox пунктов выдачи
+            Point.ItemsSource = points;
             Point.SelectedValuePath = "ID";
             Point.DisplayMemberPath = "Adress";
             Point.SelectedIndex = 0;
 
+            // Заполнение ComboBox пользователей
             User.ItemsSource = users;
             User.SelectedValuePath = "ID";
             User.DisplayMemberPath = "Name";
             User.SelectedIndex = 0;
 
-            ///<summary>
-            ///Создание листа для ComboBox Stats
-            /// </summary>
+            // Заполнение ComboBox статусов
             List<Status> statuses = new List<Status>
             {
-                new Status
-                {
-                    Stat = "Новый",
-                },
-                new Status
-                {
-                    Stat = "Звершен",
-                },
+                new Status { Stat = "Новый" },
+                new Status { Stat = "Завершен" }
             };
             Stats.ItemsSource = statuses;
             Stats.SelectedIndex = 0;
             Stats.DisplayMemberPath = "Stat";
         }
 
+        // Автоматическое заполнение артикула при выборе продукта
+        private void Product_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (Product.SelectedItem is Product selectedProduct)
+            {
+                Art.Text = selectedProduct.Artikl;
+            }
+        }
+
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrEmpty(Art.Text) || string.IsNullOrEmpty(Stats.Text) || DatePicker.SelectedDate == null || DateEnd.SelectedDate == null)
+            // Проверка заполнения полей
+            if (Product.SelectedItem == null ||
+                string.IsNullOrEmpty(Count.Text) ||
+                Stats.SelectedIndex == -1 ||
+                DatePicker.SelectedDate == null ||
+                DateEnd.SelectedDate == null)
             {
                 MessegeHelp.ShowError("Не все поля заполнены");
+                return;
             }
-            else
-            {
-                string s = "";
-                if (Stats.SelectedIndex == 0)
-                    s = "Новый";
-                else
-                    s = "Звершен";
-                int NewPoint = (int)Point.SelectedValue;
-                int NewUser = (int)User.SelectedValue;
-                Order NewOrder = new Order
-                {
-                    Artikle = Art.Text,
-                    StartDate = (DateTime)DatePicker.SelectedDate,
-                    EndDate = (DateTime)DateEnd.SelectedDate,
-                    IDPoint = NewPoint,
-                    IDUser = NewUser,
-                    Status = s
-                };
-                Core.Context.Order.Add(NewOrder);
-                Core.Context.SaveChanges();
 
-                MessegeHelp.ShowInfo("Заказ добавлен");
-                NavigationService.Navigate(new OrderPage());
+            // Проверка количества
+            if (!int.TryParse(Count.Text, out int count) || count <= 0)
+            {
+                MessegeHelp.ShowError("Некорректное количество");
+                return;
             }
+
+            // Определение статуса
+            string status = Stats.SelectedIndex == 0 ? "Новый" : "Завершен";
+
+            int pointId = (int)Point.SelectedValue;
+            int userId = (int)User.SelectedValue;
+            Product selectedProduct = Product.SelectedItem as Product;
+
+            // Создание заказа
+            Order newOrder = new Order
+            {
+                Artikle = selectedProduct.Artikl,
+                StartDate = (DateTime)DatePicker.SelectedDate,
+                EndDate = (DateTime)DateEnd.SelectedDate,
+                IDPoint = pointId,
+                IDUser = userId,
+                Code = 0, // Можно генерировать автоматически
+                Status = status
+            };
+
+            Core.Context.Order.Add(newOrder);
+            Core.Context.SaveChanges();
+
+            // Создание связи заказа с продуктом
+            OrderpRroduct orderProduct = new OrderpRroduct
+            {
+                IDOrder = newOrder.ID,
+                IDProduct = selectedProduct.ID,
+                Count = count
+            };
+
+            Core.Context.OrderpRroduct.Add(orderProduct);
+            Core.Context.SaveChanges();
+
+            MessegeHelp.ShowInfo("Заказ добавлен");
+            NavigationService.Navigate(new OrderPage());
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)

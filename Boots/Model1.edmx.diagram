@@ -17,16 +17,16 @@
         <EntityTypeShape EntityType="UPAModel.User" Width="1.5" PointX="0.75" PointY="14.875" IsExpanded="true" />
         <AssociationConnector Association="UPAModel.FK_User_Role" ManuallyRouted="false" />
         <AssociationConnector Association="UPAModel.FK_SizeProduct_Size" ManuallyRouted="false" />
-        <EntityTypeShape EntityType="UPAModel.Product" Width="1.5" PointX="3" PointY="2.625" />
+        <EntityTypeShape EntityType="UPAModel.Order" Width="1.5" PointX="3" PointY="13.25" />
+        <AssociationConnector Association="UPAModel.FK_Order_Point" />
+        <AssociationConnector Association="UPAModel.FK_Order_User" />
+        <AssociationConnector Association="UPAModel.FK_OrderpRroduct_Order" />
+        <EntityTypeShape EntityType="UPAModel.Product" Width="1.5" PointX="3" PointY="2.75" />
         <AssociationConnector Association="UPAModel.FK_Product_Maker" />
         <AssociationConnector Association="UPAModel.FK_OrderpRroduct_Product" />
         <AssociationConnector Association="UPAModel.FK_Product_Provider" />
         <AssociationConnector Association="UPAModel.FK_Product_Tipe" />
         <AssociationConnector Association="UPAModel.FK_SizeProduct_Product" />
-        <EntityTypeShape EntityType="UPAModel.Order" Width="1.5" PointX="3" PointY="13.25" />
-        <AssociationConnector Association="UPAModel.FK_Order_Point" />
-        <AssociationConnector Association="UPAModel.FK_Order_User" />
-        <AssociationConnector Association="UPAModel.FK_OrderpRroduct_Order" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

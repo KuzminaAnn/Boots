@@ -33,7 +33,6 @@ namespace Boots
         public int IDMaker { get; set; }
         public int IDProvider { get; set; }
         public int IDTipe { get; set; }
-        public Nullable<int> Count { get; set; }
     
         public virtual Maker Maker { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

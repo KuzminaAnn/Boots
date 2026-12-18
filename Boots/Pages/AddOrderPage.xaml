@@ -25,6 +25,11 @@
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
                 <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="40*"/>
@@ -48,6 +53,13 @@
 
             <TextBlock Text="Дата доаставки:" Grid.Row="6" Grid.Column="0" FontSize="20" HorizontalAlignment="Right" Margin="2"/>
             <DatePicker x:Name="DateEnd" Height="30" SelectedDateFormat="Short" Grid.Row="6" Grid.Column="1" FontSize="20" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="Продукт:" FontSize="20" HorizontalAlignment="Right" Margin="2"/>
+            <ComboBox Grid.Row="7" Grid.Column="1" x:Name="Product" SelectionChanged="Product_SelectionChanged" FontSize="20" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
+            <TextBlock Grid.Row="8" Grid.Column="0" Text="Количество:" FontSize="20" HorizontalAlignment="Right" Margin="2"/>
+            <TextBox Grid.Row="8" Grid.Column="1" x:Name="Count" FontSize="20" HorizontalAlignment="Left" Margin="2" Width="400"/>
+
 
         </Grid>
         <StackPanel Orientation="Horizontal" Margin="2" HorizontalAlignment="Center" Grid.Row="3">

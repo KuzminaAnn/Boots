@@ -57,7 +57,6 @@
           <Property Name="IDMaker" Type="int" Nullable="false" />
           <Property Name="IDProvider" Type="int" Nullable="false" />
           <Property Name="IDTipe" Type="int" Nullable="false" />
-          <Property Name="Count" Type="int" />
         </EntityType>
         <EntityType Name="Provider">
           <Key>
@@ -310,8 +309,8 @@
           <Property Name="IDOrder" Type="Int32" Nullable="false" />
           <Property Name="IDProduct" Type="Int32" Nullable="false" />
           <Property Name="Count" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Product" Relationship="UPAModel.FK_OrderpRroduct_Product" FromRole="OrderpRroduct" ToRole="Product" />
           <NavigationProperty Name="Order" Relationship="UPAModel.FK_OrderpRroduct_Order" FromRole="OrderpRroduct" ToRole="Order" />
+          <NavigationProperty Name="Product" Relationship="UPAModel.FK_OrderpRroduct_Product" FromRole="OrderpRroduct" ToRole="Product" />
         </EntityType>
         <EntityType Name="Point">
           <Key>
@@ -429,6 +428,19 @@
             <End Role="Size" EntitySet="Size" />
             <End Role="SizeProduct" EntitySet="SizeProduct" />
           </AssociationSet>
+          <EntitySet Name="Order" EntityType="UPAModel.Order" />
+          <AssociationSet Name="FK_Order_Point" Association="UPAModel.FK_Order_Point">
+            <End Role="Point" EntitySet="Point" />
+            <End Role="Order" EntitySet="Order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_User" Association="UPAModel.FK_Order_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="Order" EntitySet="Order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderpRroduct_Order" Association="UPAModel.FK_OrderpRroduct_Order">
+            <End Role="Order" EntitySet="Order" />
+            <End Role="OrderpRroduct" EntitySet="OrderpRroduct" />
+          </AssociationSet>
           <EntitySet Name="Product" EntityType="UPAModel.Product" />
           <AssociationSet Name="FK_Product_Maker" Association="UPAModel.FK_Product_Maker">
             <End Role="Maker" EntitySet="Maker" />
@@ -450,20 +462,59 @@
             <End Role="Product" EntitySet="Product" />
             <End Role="SizeProduct" EntitySet="SizeProduct" />
           </AssociationSet>
-          <EntitySet Name="Order" EntityType="UPAModel.Order" />
-          <AssociationSet Name="FK_Order_Point" Association="UPAModel.FK_Order_Point">
-            <End Role="Point" EntitySet="Point" />
-            <End Role="Order" EntitySet="Order" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Order_User" Association="UPAModel.FK_Order_User">
-            <End Role="User" EntitySet="User" />
-            <End Role="Order" EntitySet="Order" />
-          </AssociationSet>
-          <AssociationSet Name="FK_OrderpRroduct_Order" Association="UPAModel.FK_OrderpRroduct_Order">
-            <End Role="Order" EntitySet="Order" />
-            <End Role="OrderpRroduct" EntitySet="OrderpRroduct" />
-          </AssociationSet>
         </EntityContainer>
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Artikle" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="IDPoint" Type="Int32" Nullable="false" />
+          <Property Name="IDUser" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Point" Relationship="UPAModel.FK_Order_Point" FromRole="Order" ToRole="Point" />
+          <NavigationProperty Name="User" Relationship="UPAModel.FK_Order_User" FromRole="Order" ToRole="User" />
+          <NavigationProperty Name="OrderpRroduct" Relationship="UPAModel.FK_OrderpRroduct_Order" FromRole="Order" ToRole="OrderpRroduct" />
+        </EntityType>
+        <Association Name="FK_Order_Point">
+          <End Type="UPAModel.Point" Role="Point" Multiplicity="1" />
+          <End Type="UPAModel.Order" Role="Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Point">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="IDPoint" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_User">
+          <End Type="UPAModel.User" Role="User" Multiplicity="1" />
+          <End Type="UPAModel.Order" Role="Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="IDUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderpRroduct_Order">
+          <End Type="UPAModel.Order" Role="Order" Multiplicity="1" />
+          <End Type="UPAModel.OrderpRroduct" Role="OrderpRroduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="OrderpRroduct">
+              <PropertyRef Name="IDOrder" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityType Name="Product">
           <Key>
             <PropertyRef Name="ID" />
@@ -480,7 +531,6 @@
           <Property Name="IDMaker" Type="Int32" Nullable="false" />
           <Property Name="IDProvider" Type="Int32" Nullable="false" />
           <Property Name="IDTipe" Type="Int32" Nullable="false" />
-          <Property Name="Count" Type="Int32" />
           <NavigationProperty Name="Maker" Relationship="UPAModel.FK_Product_Maker" FromRole="Product" ToRole="Maker" />
           <NavigationProperty Name="OrderpRroduct" Relationship="UPAModel.FK_OrderpRroduct_Product" FromRole="Product" ToRole="OrderpRroduct" />
           <NavigationProperty Name="Provider" Relationship="UPAModel.FK_Product_Provider" FromRole="Product" ToRole="Provider" />
@@ -544,58 +594,6 @@
             </Principal>
             <Dependent Role="SizeProduct">
               <PropertyRef Name="IDProduct" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="Order">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Artikle" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="IDPoint" Type="Int32" Nullable="false" />
-          <Property Name="IDUser" Type="Int32" Nullable="false" />
-          <Property Name="Code" Type="Int32" Nullable="false" />
-          <Property Name="Status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Point" Relationship="UPAModel.FK_Order_Point" FromRole="Order" ToRole="Point" />
-          <NavigationProperty Name="User" Relationship="UPAModel.FK_Order_User" FromRole="Order" ToRole="User" />
-          <NavigationProperty Name="OrderpRroduct" Relationship="UPAModel.FK_OrderpRroduct_Order" FromRole="Order" ToRole="OrderpRroduct" />
-        </EntityType>
-        <Association Name="FK_Order_Point">
-          <End Type="UPAModel.Point" Role="Point" Multiplicity="1" />
-          <End Type="UPAModel.Order" Role="Order" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Point">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Order">
-              <PropertyRef Name="IDPoint" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Order_User">
-          <End Type="UPAModel.User" Role="User" Multiplicity="1" />
-          <End Type="UPAModel.Order" Role="Order" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="User">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Order">
-              <PropertyRef Name="IDUser" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_OrderpRroduct_Order">
-          <End Type="UPAModel.Order" Role="Order" Multiplicity="1" />
-          <End Type="UPAModel.OrderpRroduct" Role="OrderpRroduct" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Order">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="OrderpRroduct">
-              <PropertyRef Name="IDOrder" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -695,10 +693,23 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Order">
+            <EntityTypeMapping TypeName="UPAModel.Order">
+              <MappingFragment StoreEntitySet="Order">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="IDUser" ColumnName="IDUser" />
+                <ScalarProperty Name="IDPoint" ColumnName="IDPoint" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="Artikle" ColumnName="Artikle" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Product">
             <EntityTypeMapping TypeName="UPAModel.Product">
               <MappingFragment StoreEntitySet="Product">
-                <ScalarProperty Name="Count" ColumnName="Count" />
                 <ScalarProperty Name="IDTipe" ColumnName="IDTipe" />
                 <ScalarProperty Name="IDProvider" ColumnName="IDProvider" />
                 <ScalarProperty Name="IDMaker" ColumnName="IDMaker" />
@@ -710,20 +721,6 @@
                 <ScalarProperty Name="Unit" ColumnName="Unit" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Artikl" ColumnName="Artikl" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Order">
-            <EntityTypeMapping TypeName="UPAModel.Order">
-              <MappingFragment StoreEntitySet="Order">
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="Code" ColumnName="Code" />
-                <ScalarProperty Name="IDUser" ColumnName="IDUser" />
-                <ScalarProperty Name="IDPoint" ColumnName="IDPoint" />
-                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
-                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
-                <ScalarProperty Name="Artikle" ColumnName="Artikle" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
