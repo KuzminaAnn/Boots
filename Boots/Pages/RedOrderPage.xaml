@@ -53,6 +53,7 @@
         <StackPanel Orientation="Horizontal" Margin="2" HorizontalAlignment="Center" Grid.Row="3">
             <Button x:Name="Back" Content="Назад" Margin="2" FontSize="20" Click="Back_Click"/>
             <Button x:Name="Save" Content="Сохранить" Margin="2" FontSize="20" Click="Save_Click"/>
+            <Button x:Name="btnCalculate" Content="Рассчитать объем закупки" Margin="2" FontSize="20" Click="CalculateOrder_Click"/>
         </StackPanel>
     </Grid>
 </Page>

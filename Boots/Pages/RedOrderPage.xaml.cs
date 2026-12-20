@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Boots.Models;
+using WSUniversalLib;
 
 namespace Boots.Pages
 {
@@ -27,10 +28,12 @@ namespace Boots.Pages
         public Order order { get; set; }
         List<User> users = Core.Context.User.ToList();
         List<Point> point = Core.Context.Point.ToList();
+        private Calculation calculation;
         public RedOrderPage(Order o)
         {
             order = o;
             InitializeComponent();
+            calculation = new Calculation();
 
             Art.Text = order.Artikle;
             Stats.Text = order.Status;
@@ -92,6 +95,71 @@ namespace Boots.Pages
             }
             MessegeHelp.ShowInfo("Информация сохранена");
             NavigationService.Navigate(new OrderPage());
+        }
+        private void CalculateOrder_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // 1. Находим запись связующей таблицы по ID заказа
+                OrderpRroduct op = Core.Context.OrderpRroduct
+                    .FirstOrDefault(x => x.IDOrder == order.ID);
+
+                if (op == null)
+                {
+                    MessageBox.Show("В заказе нет привязки к товару (OrderpProduct).",
+                        "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // 2. Находим товар напрямую по ID — без поиска по строке
+                Product product = Core.Context.Product
+                    .FirstOrDefault(p => p.ID == op.IDProduct);
+
+                if (product == null)
+                {
+                    MessageBox.Show($"Товар с ID={op.IDProduct} не найден в Product.",
+                        "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // 3. Количество берём из той же связующей таблицы
+                int count = op.Count; // ⚠ проверьте реальное имя поля в OrderpProduct.cs
+
+                int categoryId = product.IDTipe;
+                int supplierId = product.IDProvider;
+                float price = (float)product.Price;
+                float discount = (float)product.Sale / 100f;
+
+                int result = calculation.GetQuantityForOrder(categoryId, supplierId, count, price, discount);
+
+                if (result == -1)
+                {
+                    MessageBox.Show(
+                        $"Метод вернул -1 (некорректные параметры).\n\n" +
+                        $"categoryId={categoryId}, supplierId={supplierId},\n" +
+                        $"count={count}, price={price}, discount={discount}",
+                        "Ошибка расчёта", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        $"Для заказа (ID={order.ID}) необходимо закупить:\n" +
+                        $"Объём закупки: {result} условных единиц\n\n" +
+                        $"Товар: {product.Artikl}\n" +
+                        $"- Категория: {categoryId}\n" +
+                        $"- Поставщик: {supplierId}\n" +
+                        $"- Количество: {count} шт.\n" +
+                        $"- Цена: {price} руб.\n" +
+                        $"- Скидка: {discount * 100:F0}%",
+                        "Расчёт объёма закупки",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.Message}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
