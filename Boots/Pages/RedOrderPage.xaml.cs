@@ -100,7 +100,6 @@ namespace Boots.Pages
         {
             try
             {
-                // 1. Находим запись связующей таблицы по ID заказа
                 OrderpRroduct op = Core.Context.OrderpRroduct
                     .FirstOrDefault(x => x.IDOrder == order.ID);
 
@@ -111,7 +110,6 @@ namespace Boots.Pages
                     return;
                 }
 
-                // 2. Находим товар напрямую по ID — без поиска по строке
                 Product product = Core.Context.Product
                     .FirstOrDefault(p => p.ID == op.IDProduct);
 
@@ -122,8 +120,7 @@ namespace Boots.Pages
                     return;
                 }
 
-                // 3. Количество берём из той же связующей таблицы
-                int count = op.Count; // ⚠ проверьте реальное имя поля в OrderpProduct.cs
+                int count = op.Count; 
 
                 int categoryId = product.IDTipe;
                 int supplierId = product.IDProvider;
